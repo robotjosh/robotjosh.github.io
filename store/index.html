@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Robot Josh | Store</title>
+	<meta name="description" content="Gearballs and other 3D printed things designed and built by Robot Josh.">
+	<meta property="og:title" content="Robot Josh Store">
+	<meta property="og:description" content="Gearballs and other 3D printed things designed and built by Robot Josh.">
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://robotjosh.com/store/">
+	<link rel="canonical" href="https://robotjosh.com/store/">
+	<style>
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+}
+
+html {
+  box-sizing: border-box;
+}
+
+*, *:before, *:after {
+  box-sizing: inherit;
+}
+
+.about-section {
+  padding: 50px;
+  text-align: center;
+  background-color: #474e5d;
+  color: white;
+}
+
+.about-section a {
+  color: white;
+}
+
+.shop {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.card {
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+  padding: 16px;
+  min-height: 200px;
+}
+
+footer {
+  padding: 16px 16px 32px;
+  text-align: center;
+  color: grey;
+}
+
+a {
+  color: #474e5d;
+}
+	</style>
+</head>
+<body>
+	<header class="about-section">
+		<h1>Robot Josh Store</h1>
+		<p>Things I designed and built. <a href="/">Back to robotjosh.com</a></p>
+	</header>
+	<main>
+		<div class="shop">
+			<div class="card" id="product-gearmug">
+				<noscript>The store needs JavaScript. To order, email <a href="mailto:info@robotjosh.com">info@robotjosh.com</a>.</noscript>
+			</div>
+		</div>
+	</main>
+	<footer>
+		<p>Questions? <a href="mailto:info@robotjosh.com">info@robotjosh.com</a></p>
+	</footer>
+
+	<!-- Shopify Buy Button: product data, cart and checkout come from the Shopify store. -->
+	<script src="https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js"></script>
+	<script>
+// From the Buy Button channel's embed code. The storefront token is public by design.
+var SHOP_DOMAIN = '40rkft-sf.myshopify.com';
+var STOREFRONT_ACCESS_TOKEN = '813efd271ce59fae79245516598a2e0e';
+var GEARMUG_PRODUCT_ID = '11244947898508';
+
+var buttonStyle = {
+  'font-family': 'Arial, Helvetica, sans-serif',
+  'background-color': '#474e5d',
+  ':hover': { 'background-color': '#3a404d' },
+  ':focus': { 'background-color': '#3a404d' }
+};
+
+var client = ShopifyBuy.buildClient({
+  domain: SHOP_DOMAIN,
+  storefrontAccessToken: STOREFRONT_ACCESS_TOKEN
+});
+
+ShopifyBuy.UI.onReady(client).then(function (ui) {
+  ui.createComponent('product', {
+    id: GEARMUG_PRODUCT_ID,
+    node: document.getElementById('product-gearmug'),
+    moneyFormat: '%24%7B%7Bamount%7D%7D',
+    options: {
+      product: {
+        layout: 'horizontal',
+        contents: { img: false, imgWithCarousel: true, description: true },
+        text: { button: 'Add to cart' },
+        styles: {
+          product: { '@media (min-width: 601px)': { 'max-width': '100%', 'margin-left': '0', 'margin-bottom': '0' } },
+          button: buttonStyle
+        }
+      },
+      cart: {
+        popup: false,
+        styles: { button: buttonStyle },
+        text: { total: 'Subtotal', button: 'Checkout' }
+      },
+      toggle: {
+        styles: { toggle: buttonStyle }
+      }
+    }
+  });
+});
+	</script>
+</body>
+</html>
